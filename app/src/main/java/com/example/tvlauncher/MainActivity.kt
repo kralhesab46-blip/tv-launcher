@@ -101,6 +101,15 @@ fun launchApp(ctx: Context, app: AppItem) {
     }
 }
 
+fun chooseLauncher(ctx: Context) {
+    val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+    val chooser = Intent.createChooser(home, "Ana ekran seç")
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    try { ctx.startActivity(chooser) } catch (_: Exception) {
+        Toast.makeText(ctx, "Seçim ekranı açılamadı", Toast.LENGTH_LONG).show()
+    }
+}
+
 fun openGoogleTv(ctx: Context) {
     val pm = ctx.packageManager
     val homeIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
@@ -161,6 +170,8 @@ fun LauncherScreen(refresh: Int) {
             TopItem("Uygulamalar", selected = tab == 1) { tab = 1 }
             Spacer(Modifier.weight(1f))
             TopItem("Google TV'ye geç", filled = true) { openGoogleTv(ctx) }
+            Spacer(Modifier.width(8.dp))
+            TopItem("Launcher seç") { chooseLauncher(ctx) }
             Spacer(Modifier.width(8.dp))
             TopItem("Ayarlar") {
                 try {
